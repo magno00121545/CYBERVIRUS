@@ -1,0 +1,6 @@
+{
+  "name": "Cyber Virus",
+  "description": "Painel de controle funcional para remoção de malwares, vírus de atalho, limpeza de arquivos e otimização de sistema.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
