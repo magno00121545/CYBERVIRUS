@@ -14,16 +14,16 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-slate-100 font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#080808] text-slate-200 font-sans relative overflow-hidden">
       {/* Background neon accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,_rgba(34,197,94,0.15),_transparent_70%)] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(34,197,94,0.08),_transparent_60%)] pointer-events-none"></div>
 
-      <nav className="relative z-10 p-6 border-b border-white/10 bg-[#050505]/50 backdrop-blur-xl flex items-center justify-between">
+      <nav className="relative z-10 p-6 border-b border-white/5 bg-[#080808]/70 backdrop-blur-2xl flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <img src="/ghost_white.png" alt="Ghost White" className="w-10 h-10 rounded-full border border-green-500/30" />
+          <img src="/ghost_white.png" alt="Ghost White" className="w-10 h-10 rounded-full border border-green-500/20" />
           <h1 className="text-xl font-black tracking-tighter text-white uppercase text-green-500">Cyber Virus</h1>
         </div>
-        <div className="flex gap-8 text-xs uppercase tracking-widest text-slate-400 font-bold">
+        <div className="flex gap-8 text-xs uppercase tracking-widest text-slate-500 font-bold">
           <a href="#" className="hover:text-green-400 transition-colors">Scanner</a>
           <a href="#" className="hover:text-green-400 transition-colors">Otimização</a>
           <a href="#" className="hover:text-green-400 transition-colors">Ferramentas</a>
@@ -35,9 +35,9 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-12 flex items-center gap-8"
+            className="mb-16 flex items-center gap-8"
           >
-            <img src="/ghost_white.png" alt="Ghost White" className="w-24 h-24 rounded-2xl border border-green-500/20 shadow-2xl shadow-green-900/20" />
+            <img src="/ghost_white.png" alt="Ghost White" className="w-20 h-20 rounded-2xl border border-green-500/10 shadow-2xl" />
             <div>
               <h2 className="text-5xl font-extrabold tracking-tighter text-white mb-2">Painel de Controle</h2>
               <p className="text-slate-500 text-lg">Proteção e otimização de sistema ativa.</p>
@@ -48,7 +48,7 @@ export default function App() {
             initial="hidden"
             animate="visible"
             variants={{
-              visible: { transition: { staggerChildren: 0.15 } }
+              visible: { transition: { staggerChildren: 0.1 } }
             }}
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
@@ -58,17 +58,17 @@ export default function App() {
                 <motion.button
                   key={f.title}
                   variants={{
-                    hidden: { opacity: 0, scale: 0.95 },
-                    visible: { opacity: 1, scale: 1 }
+                    hidden: { opacity: 0, y: 10 },
+                    visible: { opacity: 1, y: 0 }
                   }}
-                  whileHover={{ y: -8 }}
-                  className="group relative bg-[#0a0a0a] border border-white/10 rounded-3xl p-10 text-left transition-all duration-500 hover:border-green-500/50 hover:bg-[#111] hover:shadow-2xl hover:shadow-green-900/20"
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  className="group relative bg-[#0d0d0d] border border-white/5 rounded-3xl p-10 text-left transition-all duration-300 hover:border-green-500/30 hover:bg-[#121212] hover:shadow-2xl hover:shadow-green-900/10"
                 >
-                  <div className="mb-8 inline-block p-4 rounded-2xl bg-[#151515] text-green-400 group-hover:bg-green-900/30 transition-colors">
+                  <div className="mb-8 inline-block p-4 rounded-2xl bg-[#1a1a1a] text-green-400 group-hover:bg-green-900/20 transition-colors">
                     <Icon size={32} />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-white tracking-tight">{f.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{f.description}</p>
+                  <p className="text-sm text-slate-500 leading-relaxed group-hover:text-slate-400 transition-colors">{f.description}</p>
                 </motion.button>
               );
             })}
@@ -76,7 +76,7 @@ export default function App() {
         </div>
       </main>
       
-      <footer className="relative z-10 p-8 border-t border-white/5 text-center text-[10px] text-slate-700 uppercase tracking-widest font-bold">
+      <footer className="relative z-10 p-8 border-t border-white/5 text-center text-[10px] text-slate-800 uppercase tracking-widest font-bold">
         <p>&copy; 2026 Cyber Virus - Ferramenta de Otimização | Criador: MAGNO THIAGO (CYBER GHOST WHITE)</p>
       </footer>
     </div>
