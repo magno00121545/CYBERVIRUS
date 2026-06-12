@@ -3,15 +3,35 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Shield, Trash2, Search } from 'lucide-react';
+import { Shield, Trash2, Search, Loader2 } from 'lucide-react';
 import * as motion from 'motion/react-client';
+import { useState } from 'react';
 
 export default function App() {
+  const [loading, setLoading] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
   const actions = [
-    { title: 'Escaneamento Completo', description: 'Varredura de segurança profunda.', icon: Shield },
-    { title: 'Limpeza de Arquivos', description: 'Remover arquivos desnecessários.', icon: Trash2 },
-    { title: 'Reparo de Atalhos', description: 'Restaurar arquivos ocultos.', icon: Search },
+    { title: 'Escaneamento Completo', description: 'Varredura de segurança profunda.', icon: Shield, endpoint: '/api/scan' },
+    { title: 'Limpeza de Arquivos', description: 'Remover arquivos desnecessários.', icon: Trash2, endpoint: '/api/clean' },
+    { title: 'Reparo de Atalhos', description: 'Restaurar arquivos ocultos.', icon: Search, endpoint: '/api/repair' },
+    { title: 'Limpar Temp', description: 'Limpar arquivos temporários (temp).', icon: Trash2, endpoint: '/api/clean-temp' },
+    { title: 'Limpar %Temp%', description: 'Limpar arquivos temporários (%temp%).', icon: Trash2, endpoint: '/api/clean-percent-temp' },
   ];
+
+  const handleAction = async (endpoint: string, title: string) => {
+    setLoading(title);
+    setMessage(null);
+    try {
+      const response = await fetch(endpoint, { method: 'POST' });
+      const data = await response.json();
+      setMessage(data.message);
+    } catch (error) {
+      setMessage('Erro ao executar ação.');
+    } finally {
+      setLoading(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#080808] text-slate-200 font-sans relative overflow-hidden">
@@ -44,6 +64,16 @@ export default function App() {
             </div>
           </motion.div>
 
+          {message && (
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              className="mb-8 p-4 bg-green-900/20 border border-green-500/30 text-green-400 rounded-xl"
+            >
+              {message}
+            </motion.div>
+          )}
+
           <motion.div 
             initial="hidden"
             animate="visible"
@@ -54,22 +84,37 @@ export default function App() {
           >
             {actions.map((f) => {
               const Icon = f.icon;
+              const isLoading = loading === f.title;
               return (
-                <motion.button
+                <div
                   key={f.title}
-                  variants={{
-                    hidden: { opacity: 0, y: 10 },
-                    visible: { opacity: 1, y: 0 }
-                  }}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  className="group relative bg-[#0d0d0d] border border-white/5 rounded-3xl p-10 text-left transition-all duration-300 hover:border-green-500/30 hover:bg-[#121212] hover:shadow-2xl hover:shadow-green-900/10"
+                  className={`group relative bg-[#0d0d0d] border border-white/5 rounded-3xl p-10 text-left transition-all duration-300 ${isLoading ? 'border-green-500/30' : ''}`}
                 >
-                  <div className="mb-8 inline-block p-4 rounded-2xl bg-[#1a1a1a] text-green-400 group-hover:bg-green-900/20 transition-colors">
-                    <Icon size={32} />
+                  <div className="mb-8 inline-block p-4 rounded-2xl bg-[#1a1a1a] text-green-400">
+                    {isLoading ? <Loader2 size={32} className="animate-spin" /> : <Icon size={32} />}
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-white tracking-tight">{f.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed group-hover:text-slate-400 transition-colors">{f.description}</p>
-                </motion.button>
+                  <p className="text-sm text-slate-500 leading-relaxed mb-6">{f.description}</p>
+                  
+                  <button
+                    disabled={!!loading}
+                    onClick={() => handleAction(f.endpoint, f.title)}
+                    className="w-full bg-[#1a1a1a] text-xs font-bold text-slate-300 uppercase py-3 rounded-xl hover:bg-green-600 hover:text-white transition-all duration-300 disabled:opacity-50"
+                  >
+                    {isLoading ? 'EXECUTANDO...' : 'Iniciar Procedimento'}
+                  </button>
+
+                  {isLoading && (
+                    <div className="absolute bottom-0 left-0 h-1 bg-green-500 rounded-b-3xl">
+                      <motion.div 
+                        className="h-full bg-green-400"
+                        initial={{ width: "0%" }}
+                        animate={{ width: "100%" }}
+                        transition={{ duration: 2, ease: "linear" }}
+                      />
+                    </div>
+                  )}
+                </div>
               );
             })}
           </motion.div>
